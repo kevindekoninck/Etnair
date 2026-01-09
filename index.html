@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/etnalogoBlanc.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EtnAir</title>
+    <link href="src/index.css" rel="stylesheet" />
+  </head>
+  <body class="text-zinc-800 h-screen bg-[#fffae4] dark:bg-[#0f1014]">
+    <script>
+      if (window.location.hostname === "www.etnair.harrmos.com") {
+        window.location.href =
+          "https://etnair.harrmos.com" +
+          window.location.pathname +
+          window.location.search;
+      }
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
