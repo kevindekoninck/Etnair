@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  api:
+    build: ./api
+    ports:
+      - "3000:3000"
+    container_name: api
+    environment:
+      DATABASE_URL: "postgresql://harris:Harris1234@51.210.177.60:5432/myetnair?schema=prisma"
+      JWT_SECRET: "ma_cle_super_secrete"
+      JWT_EXPIRES: "7d"
+      OVH_SECRET_KEY: "39f6ae97e62b45398cf594cfe7c42400"
+      OVH_ACCESS_KEY: "2a77871223cb462ba6edd4047ea35940"
+    restart: unless-stopped
+  nginx:
+    image: nginx:alpine
+    container_name: nginx
+    depends_on:
+      - api
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certs:/etc/letsencrypt #  certificats OVH ici
+      - certs-data:/var/lib/letsencrypt
+    restart: unless-stopped
+
+volumes:
+  certs:
+  certs-data:
